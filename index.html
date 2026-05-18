@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NyayaSearch - Supreme Court Case Research</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">NS</span>
+          <div>
+            <h1>NyayaSearch</h1>
+            <p>Supreme Court case research for district practice</p>
+          </div>
+        </div>
+
+        <section id="connectionPanel" class="panel settings-panel" aria-labelledby="settings-title">
+          <div class="panel-title-row">
+            <div>
+              <h2 id="settings-title">Connection</h2>
+              <p id="connectionSummary" class="panel-summary">Add your OpenRouter key to begin.</p>
+            </div>
+            <div class="connection-actions">
+              <span id="connectionBadge" class="badge muted">Not tested</span>
+              <button id="toggleSettings" class="icon-button settings-toggle" type="button" title="Edit connection settings" aria-label="Edit connection settings">
+                <span aria-hidden="true">...</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="settingsForm" class="settings-form">
+            <label>
+              Endpoint URL
+              <input id="endpoint" type="url" autocomplete="off" spellcheck="false">
+            </label>
+
+            <label>
+              API key
+              <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-...">
+            </label>
+
+            <label>
+              Use-case preset
+              <select id="modelPreset"></select>
+            </label>
+
+            <label>
+              Model
+              <div class="inline-input">
+                <input id="model" type="text" autocomplete="off" spellcheck="false">
+                <button id="loadModels" class="icon-button" type="button" title="Load OpenRouter model list" aria-label="Load model list">
+                  <span aria-hidden="true">R</span>
+                </button>
+              </div>
+            </label>
+            <p id="modelAdvice" class="field-help"></p>
+
+            <div class="two-column">
+              <label>
+                Max tokens
+                <input id="maxTokens" type="number" min="600" max="6000" step="100">
+              </label>
+              <label>
+                Temperature
+                <input id="temperature" type="number" min="0" max="1" step="0.1">
+              </label>
+            </div>
+
+            <label class="check-row">
+              <input id="useWebSearch" type="checkbox">
+              <span>Use OpenRouter web search</span>
+            </label>
+
+            <label class="check-row">
+              <input id="rememberKey" type="checkbox">
+              <span>Remember key on this device</span>
+            </label>
+
+            <button id="saveSettings" class="secondary-button" type="button">Save and test</button>
+          </div>
+        </section>
+
+        <section class="panel source-panel" aria-labelledby="sources-title">
+          <h2 id="sources-title">Source Discipline</h2>
+          <ul class="source-list">
+            <li>Every cited case should include a clickable source link.</li>
+            <li>Prefer official Supreme Court pages, SCR entries, or PDFs.</li>
+            <li>Use pasted case text when web access is unavailable.</li>
+            <li>Treat unlinked or secondary-only citations as needing verification.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Indian Supreme Court</p>
+            <h2>Search and research cases with citation checks</h2>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="Research mode">
+            <button class="mode-tab active" type="button" data-mode="search">Search</button>
+            <button class="mode-tab" type="button" data-mode="memo">Research</button>
+            <button class="mode-tab" type="button" data-mode="verify">Verify</button>
+            <button class="mode-tab" type="button" data-mode="draft">Draft</button>
+          </div>
+        </header>
+
+        <section class="query-grid">
+          <div class="panel query-panel">
+            <div class="context-row">
+              <label>
+                District context
+                <select id="district"></select>
+              </label>
+              <label>
+                Practice area
+                <select id="practiceArea">
+                  <option>Criminal law</option>
+                  <option>Civil procedure</option>
+                  <option>Constitutional law</option>
+                  <option>Service law</option>
+                  <option>Family law</option>
+                  <option>Property law</option>
+                  <option>Motor accident claims</option>
+                  <option>Consumer law</option>
+                  <option>Labour law</option>
+                  <option>Tax law</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Query
+              <textarea id="query" rows="7" placeholder="Example: Supreme Court cases on bail after long incarceration under NDPS Act, especially useful for a sessions court bail application."></textarea>
+            </label>
+
+            <details class="source-pack">
+              <summary>Paste source text or case excerpts</summary>
+              <textarea id="sourceText" rows="8" placeholder="Paste judgment text, case notes, paragraphs, citations, or PDF text. When provided, the answer must rely on this material first."></textarea>
+            </details>
+
+            <div class="action-row">
+              <button id="runResearch" class="primary-button" type="button">Run research</button>
+              <button id="clearOutput" class="secondary-button" type="button">Clear</button>
+              <span id="statusText" class="status-text">Ready</span>
+            </div>
+          </div>
+
+          <div class="panel quick-panel">
+            <h3>Quick Searches</h3>
+            <div id="quickPrompts" class="quick-prompts"></div>
+
+            <h3>Open Sources</h3>
+            <div class="source-links">
+              <a href="https://www.sci.gov.in/judgements/" target="_blank" rel="noreferrer">Supreme Court judgments</a>
+              <a href="https://www.sci.gov.in/free-text-judgements/" target="_blank" rel="noreferrer">SCI free-text search</a>
+              <a href="https://scr.sci.gov.in/scrsearch/" target="_blank" rel="noreferrer">Supreme Court Reports</a>
+              <a href="https://www.sci.gov.in/daily-order/" target="_blank" rel="noreferrer">Supreme Court daily orders</a>
+              <a href="https://judgments.ecourts.gov.in/" target="_blank" rel="noreferrer">Judgment search portal</a>
+              <a href="https://indiankanoon.org/" target="_blank" rel="noreferrer">Indian Kanoon secondary</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="results-layout">
+          <article class="panel result-panel" aria-live="polite">
+            <div class="panel-title-row">
+              <h3>Answer</h3>
+              <button id="copyAnswer" class="secondary-button compact" type="button">Copy</button>
+            </div>
+            <div id="answer" class="answer empty">Your answer will appear here with citations, source warnings, and practical points for district-court use.</div>
+          </article>
+
+          <aside class="panel citations-panel">
+            <h3>Citation Audit</h3>
+            <div id="citationAudit" class="citation-audit empty">No citations yet.</div>
+            <h3>Request Details</h3>
+            <dl id="requestDetails" class="request-details">
+              <dt>Model</dt>
+              <dd>-</dd>
+              <dt>Tokens</dt>
+              <dd>-</dd>
+              <dt>Web searches</dt>
+              <dd>-</dd>
+            </dl>
+          </aside>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
